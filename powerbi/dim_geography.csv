@@ -1,0 +1,39 @@
+GeographyKey,Country,Market_Region
+1,Brazil,Americas
+2,Canada,Americas
+3,United States,Americas
+4,Australia,Asia-Pacific
+5,Hong Kong,Asia-Pacific
+6,Japan,Asia-Pacific
+7,Singapore,Asia-Pacific
+8,Bahrain,Middle East & Africa
+9,Israel,Middle East & Africa
+10,Lebanon,Middle East & Africa
+11,Saudi Arabia,Middle East & Africa
+12,South Africa,Middle East & Africa
+13,United Arab Emirates,Middle East & Africa
+14,Czech Republic,Northern Europe
+15,Denmark,Northern Europe
+16,Finland,Northern Europe
+17,Iceland,Northern Europe
+18,Lithuania,Northern Europe
+19,Norway,Northern Europe
+20,Poland,Northern Europe
+21,Sweden,Northern Europe
+22,Cyprus,Southern Europe
+23,Greece,Southern Europe
+24,Italy,Southern Europe
+25,Malta,Southern Europe
+26,Portugal,Southern Europe
+27,Spain,Southern Europe
+28,Unspecified Market,Unattributed / Other
+29,United Kingdom,United Kingdom
+30,Austria,Western Europe
+31,Belgium,Western Europe
+32,Channel Islands,Western Europe
+33,European Community,Western Europe
+34,France,Western Europe
+35,Germany,Western Europe
+36,Ireland,Western Europe
+37,Netherlands,Western Europe
+38,Switzerland,Western Europe

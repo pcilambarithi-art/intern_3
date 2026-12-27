@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Data Quality &amp; Executive BI Report</title>
+  <style>
+    :root { --navy: #1D3557; --teal: #2A9D8F; --coral: #E76F51; --bg: #F8FAFC; --card: #FFFFFF; --border: #E2E8F0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: #1E293B; margin: 0; padding: 0; line-height: 1.55; }
+    header { background: linear-gradient(135deg, #1D3557 0%, #264653 100%); color: white; padding: 28px 40px; }
+    header h1 { margin: 0 0 6px 0; font-size: 26px; }
+    header p { margin: 0; color: #CBD5E1; font-size: 14px; }
+    main { max-width: 1260px; margin: 28px auto; padding: 0 24px 48px 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--teal); border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #64748B; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin: 6px 0 4px 0; }
+    .kpi-sub { font-size: 12.5px; color: #475569; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    h2 { color: var(--navy); margin-top: 0; border-bottom: 2px solid var(--teal); padding-bottom: 8px; font-size: 19px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+    th { background: var(--navy); color: white; text-align: left; padding: 10px 12px; font-weight: 600; }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { background: #E0F2FE; color: #0369A1; font-weight: 600; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 20px; }
+    .chart-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: #FFFFFF; }
+    .chart-card h3 { margin: 0 0 10px 0; font-size: 14.5px; color: var(--navy); }
+    .chart-card img { width: 100%; height: auto; border-radius: 4px; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Automated Data Preprocessing, Excel/BI Reporting &amp; Visual Summary</h1>
+    <p>Dataset: UCI Online Retail Transactions (2010-12-01 to 2011-12-09) | Coverage: 2010-12-01 to 2011-12-09 | Generated: 2026-12-27 11:03:46</p>
+  </header>
+  <main>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Gross Merchandise Revenue</div><div class="kpi-val">£10,247,219.32</div><div class="kpi-sub">Net Ex-Wash: £9,902,088.27</div></div>
+      <div class="kpi"><div class="kpi-label">Clean Valid Records</div><div class="kpi-val">522,537</div><div class="kpi-sub">96.43% retained from 541,909 raw</div></div>
+      <div class="kpi"><div class="kpi-label">Duplicates &amp; Quarantined</div><div class="kpi-val">19,372</div><div class="kpi-sub">5,268 exact dups | 14,104 anomalies</div></div>
+      <div class="kpi"><div class="kpi-label">Attribute Completeness</div><div class="kpi-val">100.00%</div><div class="kpi-sub">Up from 96.85% raw baseline</div></div>
+      <div class="kpi"><div class="kpi-label">End-to-End Pipeline Speed</div><div class="kpi-val">32.77 sec</div><div class="kpi-sub">22,865 rows/sec (~577x vs manual)</div></div>
+    </div>
+
+    <section>
+      <h2>1. Step-by-Step Automated Cleaning &amp; Quarantine Funnel</h2>
+      <table>
+        <thead><tr><th>Step</th><th>Stage</th><th>Automated Action</th><th style="text-align:right">Records Affected</th><th style="text-align:right">Remaining Pool</th><th>Status</th></tr></thead>
+        <tbody><tr><td>1</td><td><strong>Raw Ingestion</strong></td><td>Load raw CSV with strict string typing</td><td class='num'>541,909</td><td class='num'>541,909</td><td><span class='badge'>Baseline</span></td></tr>
+<tr><td>2</td><td><strong>Exact Deduplication</strong></td><td>Drop exact duplicate line-item records</td><td class='num'>5,268</td><td class='num'>536,641</td><td><span class='badge'>Removed Duplicates</span></td></tr>
+<tr><td>3</td><td><strong>Text &amp; Code Standardization</strong></td><td>Trim/collapse whitespace &amp; uppercase StockCodes/Descriptions</td><td class='num'>115,429</td><td class='num'>536,641</td><td><span class='badge'>Standardized</span></td></tr>
+<tr><td>4</td><td><strong>Missing Value Handling</strong></td><td>Recover Description via StockCode lookup; label guest CustomerIDs</td><td class='num'>136,424</td><td class='num'>536,641</td><td><span class='badge'>Imputed / Surrogate Key</span></td></tr>
+<tr><td>5</td><td><strong>Geography Normalization</strong></td><td>Standardize EIRE/RSA/USA &amp; assign 8 Market Regions</td><td class='num'>8,545</td><td class='num'>536,641</td><td><span class='badge'>Enriched</span></td></tr>
+<tr><td>6</td><td><strong>Accounting Quarantine</strong></td><td>Isolate InvoiceNo starting with &#x27;A&#x27; (bad-debt adjustments)</td><td class='num'>3</td><td class='num'>536,638</td><td><span class='badge'>Quarantined</span></td></tr>
+<tr><td>7</td><td><strong>Cancellation Quarantine</strong></td><td>Isolate &#x27;C&#x27; credit notes &amp; non-positive Quantity rows</td><td class='num'>10,587</td><td class='num'>526,051</td><td><span class='badge'>Quarantined</span></td></tr>
+<tr><td>8</td><td><strong>Price Anomaly Quarantine</strong></td><td>Isolate zero/negative UnitPrice warehouse write-offs</td><td class='num'>1,174</td><td class='num'>524,877</td><td><span class='badge'>Quarantined</span></td></tr>
+<tr><td>9</td><td><strong>Non-SKU Fee Isolation</strong></td><td>Isolate Postage, Manual, Discount, Bank Charges, Vouchers</td><td class='num'>2,340</td><td class='num'>522,537</td><td><span class='badge'>Quarantined</span></td></tr>
+<tr><td>10</td><td><strong>Wash-Order &amp; Outlier Audit</strong></td><td>Flag reversed bulk wash pairs &amp; IQR &gt; £38.40 lines</td><td class='num'>41,399</td><td class='num'>522,537</td><td><span class='badge'>Flagged (Retained)</span></td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Monthly Business Performance Summary</h2>
+      <table>
+        <thead><tr><th>Month</th><th style="text-align:right">Valid Orders</th><th style="text-align:right">Active Customers</th><th style="text-align:right">Gross Revenue</th><th style="text-align:right">Net Adjusted</th><th style="text-align:right">AOV</th><th style="text-align:right">Cancel Rate</th></tr></thead>
+        <tbody><tr><td>Dec 2010</td><td class='num'>1,550</td><td class='num'>884</td><td class='num'>£775,638.36</td><td class='num'>£772,852.00</td><td class='num'>£500.41</td><td class='num'>17.38%</td></tr>
+<tr><td>Jan 2011</td><td class='num'>1,081</td><td class='num'>739</td><td class='num'>£670,380.24</td><td class='num'>£569,961.20</td><td class='num'>£620.15</td><td class='num'>19.39%</td></tr>
+<tr><td>Feb 2011</td><td class='num'>1,093</td><td class='num'>757</td><td class='num'>£507,799.87</td><td class='num'>£505,592.23</td><td class='num'>£464.59</td><td class='num'>16.69%</td></tr>
+<tr><td>Mar 2011</td><td class='num'>1,440</td><td class='num'>973</td><td class='num'>£689,833.51</td><td class='num'>£685,147.81</td><td class='num'>£479.05</td><td class='num'>18.09%</td></tr>
+<tr><td>Apr 2011</td><td class='num'>1,235</td><td class='num'>853</td><td class='num'>£515,377.99</td><td class='num'>£511,976.01</td><td class='num'>£417.31</td><td class='num'>16.27%</td></tr>
+<tr><td>May 2011</td><td class='num'>1,668</td><td class='num'>1,054</td><td class='num'>£739,953.00</td><td class='num'>£737,390.00</td><td class='num'>£443.62</td><td class='num'>15.84%</td></tr>
+<tr><td>Jun 2011</td><td class='num'>1,525</td><td class='num'>990</td><td class='num'>£737,558.98</td><td class='num'>£732,951.91</td><td class='num'>£483.65</td><td class='num'>17.75%</td></tr>
+<tr><td>Jul 2011</td><td class='num'>1,452</td><td class='num'>946</td><td class='num'>£688,219.34</td><td class='num'>£683,977.22</td><td class='num'>£473.98</td><td class='num'>15.68%</td></tr>
+<tr><td>Aug 2011</td><td class='num'>1,339</td><td class='num'>933</td><td class='num'>£724,216.50</td><td class='num'>£715,485.94</td><td class='num'>£540.86</td><td class='num'>17.19%</td></tr>
+<tr><td>Sep 2011</td><td class='num'>1,818</td><td class='num'>1,259</td><td class='num'>£1,028,320.38</td><td class='num'>£1,021,187.12</td><td class='num'>£565.63</td><td class='num'>15.48%</td></tr>
+<tr><td>Oct 2011</td><td class='num'>2,005</td><td class='num'>1,361</td><td class='num'>£1,103,314.25</td><td class='num'>£1,075,293.05</td><td class='num'>£550.28</td><td class='num'>15.29%</td></tr>
+<tr><td>Nov 2011</td><td class='num'>2,751</td><td class='num'>1,660</td><td class='num'>£1,452,115.98</td><td class='num'>£1,444,294.46</td><td class='num'>£527.85</td><td class='num'>13.82%</td></tr>
+<tr><td>Dec 2011</td><td class='num'>816</td><td class='num'>614</td><td class='num'>£614,490.92</td><td class='num'>£445,979.32</td><td class='num'>£753.05</td><td class='num'>15.18%</td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Automated Visual Summaries</h2>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>01 Data Quality Before After Audit</h3>
+          <img src="../visualizations/01_data_quality_before_after_audit.png" alt="01_data_quality_before_after_audit">
+        </div>
+        
+
+        <div class="chart-card">
+          <h3>02 Automation Efficiency Benchmark</h3>
+          <img src="../visualizations/02_automation_efficiency_benchmark.png" alt="02_automation_efficiency_benchmark">
+        </div>
+        
+
+        <div class="chart-card">
+          <h3>03 Monthly Revenue Orders Trend</h3>
+          <img src="../visualizations/03_monthly_revenue_orders_trend.png" alt="03_monthly_revenue_orders_trend">
+        </div>
+        
+
+        <div class="chart-card">
+          <h3>04 Country Performance And Returns</h3>
+          <img src="../visualizations/04_country_performance_and_returns.png" alt="04_country_performance_and_returns">
+        </div>
+        
+
+        <div class="chart-card">
+          <h3>05 Product Abc Pareto Analysis</h3>
+          <img src="../visualizations/05_product_abc_pareto_analysis.png" alt="05_product_abc_pareto_analysis">
+        </div>
+        
+
+        <div class="chart-card">
+          <h3>06 Customer Rfm Segmentation</h3>
+          <img src="../visualizations/06_customer_rfm_segmentation.png" alt="06_customer_rfm_segmentation">
+        </div>
+        
+
+        <div class="chart-card">
+          <h3>07 Weekday Hour Sales Heatmap</h3>
+          <img src="../visualizations/07_weekday_hour_sales_heatmap.png" alt="07_weekday_hour_sales_heatmap">
+        </div>
+        
+
+        <div class="chart-card">
+          <h3>08 Outlier And Anomaly Diagnostics</h3>
+          <img src="../visualizations/08_outlier_and_anomaly_diagnostics.png" alt="08_outlier_and_anomaly_diagnostics">
+        </div>
+        </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Step,Stage,Action,Records_Affected,Remaining_Valid_Pool,Status
+1,Raw Ingestion,Load raw CSV with strict string typing,541909,541909,Baseline
+2,Exact Deduplication,Drop exact duplicate line-item records,5268,536641,Removed Duplicates
+3,Text & Code Standardization,Trim/collapse whitespace & uppercase StockCodes/Descriptions,115429,536641,Standardized
+4,Missing Value Handling,Recover Description via StockCode lookup; label guest CustomerIDs,136424,536641,Imputed / Surrogate Key
+5,Geography Normalization,Standardize EIRE/RSA/USA & assign 8 Market Regions,8545,536641,Enriched
+6,Accounting Quarantine,Isolate InvoiceNo starting with 'A' (bad-debt adjustments),3,536638,Quarantined
+7,Cancellation Quarantine,Isolate 'C' credit notes & non-positive Quantity rows,10587,526051,Quarantined
+8,Price Anomaly Quarantine,Isolate zero/negative UnitPrice warehouse write-offs,1174,524877,Quarantined
+9,Non-SKU Fee Isolation,"Isolate Postage, Manual, Discount, Bank Charges, Vouchers",2340,522537,Quarantined
+10,Wash-Order & Outlier Audit,Flag reversed bulk wash pairs & IQR > £38.40 lines,41399,522537,Flagged (Retained)

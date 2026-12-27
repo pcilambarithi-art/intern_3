@@ -1,0 +1,83 @@
+// ============================================================================
+// Power BI DAX KPI & Time-Intelligence Measure Library
+// Model Tables: fact_sales, dim_date, dim_product, dim_customer, dim_geography
+// ============================================================================
+
+// --- Core Revenue & Volume Measures ---
+Gross Merchandise Revenue =
+SUM(fact_sales[Line_Total])
+
+Net Adjusted Revenue =
+CALCULATE(
+    SUM(fact_sales[Line_Total]),
+    fact_sales[Is_Wash_Order_Pair] = FALSE()
+)
+
+Total Units Sold =
+SUM(fact_sales[Quantity])
+
+Total Valid Orders =
+DISTINCTCOUNT(fact_sales[InvoiceNo])
+
+Average Order Value (AOV) =
+DIVIDE([Gross Merchandise Revenue], [Total Valid Orders], 0)
+
+Active Registered Customers =
+CALCULATE(
+    DISTINCTCOUNT(fact_sales[CustomerID]),
+    dim_customer[Customer_Type] = "Registered Customer"
+)
+
+Guest Checkout Revenue Share % =
+DIVIDE(
+    CALCULATE(
+        [Gross Merchandise Revenue],
+        dim_customer[Customer_Type] = "Guest / Unregistered"
+    ),
+    [Gross Merchandise Revenue],
+    0
+)
+
+// --- Time-Intelligence & Trend Measures ---
+Prior Month Revenue =
+CALCULATE(
+    [Gross Merchandise Revenue],
+    DATEADD(dim_date[Date], -1, MONTH)
+)
+
+MoM Revenue Growth % =
+DIVIDE(
+    [Gross Merchandise Revenue] - [Prior Month Revenue],
+    [Prior Month Revenue],
+    BLANK()
+)
+
+Cumulative Revenue YTD =
+TOTALYTD([Gross Merchandise Revenue], dim_date[Date])
+
+// --- ABC & Segment Share Measures ---
+Class A Revenue Share % =
+DIVIDE(
+    CALCULATE(
+        [Gross Merchandise Revenue],
+        dim_product[ABC_Class] = "A (Top 80% Revenue)"
+    ),
+    [Gross Merchandise Revenue],
+    0
+)
+
+Champions Customer Revenue =
+CALCULATE(
+    [Gross Merchandise Revenue],
+    dim_customer[Customer_Segment] = "Champions"
+)
+
+International Revenue Share % =
+DIVIDE(
+    CALCULATE(
+        [Gross Merchandise Revenue],
+        dim_geography[Country] <> "United Kingdom"
+    ),
+    [Gross Merchandise Revenue],
+    0
+)

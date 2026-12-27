@@ -1,0 +1,39 @@
+Country,Market_Region,Valid_Orders,Line_Items,Registered_Customers,Total_Units,Gross_Revenue,Cancelled_Orders,Cancelled_Value,Revenue_Share_Pct,Avg_Order_Value,Return_Rate_Pct
+United Kingdom,United Kingdom,17901,478871,3916,4639111,8724443.67,3372,812491.79,85.14,487.37,15.85
+Netherlands,Western Europe,93,2322,9,200258,283889.34,6,784.8,2.77,3052.57,6.06
+Ireland,Western Europe,282,7768,3,146896,270850.86,72,20147.14,2.643,960.46,20.34
+Germany,Western Europe,443,8643,94,118032,205381.15,146,7168.93,2.004,463.61,24.79
+France,Western Europe,382,8085,87,111226,184493.0,69,12308.26,1.8,482.97,15.3
+Australia,Asia-Pacific,56,1180,9,83890,138103.81,12,1444.04,1.348,2466.14,17.65
+Spain,Southern Europe,88,2417,30,27724,55706.56,15,6802.53,0.544,633.03,14.56
+Switzerland,Western Europe,50,1927,21,30515,53065.6,20,704.55,0.518,1061.31,28.57
+Japan,Asia-Pacific,19,321,8,26016,37416.37,9,2075.75,0.365,1969.28,32.14
+Belgium,Western Europe,98,1935,25,22962,36927.34,21,285.38,0.36,376.81,17.65
+Sweden,Northern Europe,34,427,8,36037,36828.83,10,1782.42,0.359,1083.2,22.73
+Norway,Northern Europe,32,1048,10,19276,32454.64,4,1001.98,0.317,1014.21,11.11
+Portugal,Southern Europe,50,1455,19,16126,26951.11,13,4380.08,0.263,539.02,20.63
+Channel Islands,Western Europe,25,743,9,9481,19997.54,7,364.15,0.195,799.9,21.88
+Finland,Northern Europe,40,647,12,10608,18344.88,7,219.34,0.179,458.62,14.89
+Denmark,Northern Europe,18,367,9,8193,18211.34,3,187.2,0.178,1011.74,14.29
+Italy,Southern Europe,35,741,14,8067,15820.24,17,592.73,0.154,452.01,32.69
+Cyprus,Southern Europe,14,601,8,6338,13167.16,4,644.09,0.128,940.51,22.22
+Hong Kong,Asia-Pacific,7,275,0,4708,9744.19,4,5574.76,0.095,1392.03,36.36
+Singapore,Asia-Pacific,4,215,1,5234,9120.39,3,12158.9,0.089,2280.1,42.86
+Austria,Western Europe,17,384,11,4844,8742.68,2,44.36,0.085,514.28,10.53
+Israel,Middle East & Africa,8,292,3,4406,8129.41,1,227.44,0.079,1016.18,11.11
+Poland,Northern Europe,19,325,6,3675,6974.65,5,121.51,0.068,367.09,20.83
+Unspecified Market,Unattributed / Other,13,442,4,3295,4740.94,0,0.0,0.046,364.69,0.0
+Greece,Southern Europe,5,142,4,1550,4425.52,1,50.0,0.043,885.1,16.67
+Iceland,Northern Europe,7,182,1,2458,4310.0,0,0.0,0.042,615.71,0.0
+United States,Americas,5,179,4,2458,3580.39,2,1849.47,0.035,716.08,28.57
+Canada,Americas,5,150,4,2762,3115.44,0,0.0,0.03,623.09,0.0
+Malta,Southern Europe,5,109,2,958,2070.59,5,220.12,0.02,414.12,50.0
+United Arab Emirates,Middle East & Africa,2,67,2,981,1864.78,0,0.0,0.018,932.39,0.0
+Lebanon,Middle East & Africa,1,45,1,386,1693.88,0,0.0,0.017,1693.88,0.0
+Lithuania,Northern Europe,4,35,1,652,1661.06,0,0.0,0.016,415.26,0.0
+European Community,Western Europe,3,57,1,490,1159.25,1,8.5,0.011,386.42,25.0
+Brazil,Americas,1,32,1,356,1143.6,0,0.0,0.011,1143.6,0.0
+South Africa,Middle East & Africa,1,57,1,351,1002.31,0,0.0,0.01,1002.31,0.0
+Czech Republic,Northern Europe,2,24,1,670,786.74,3,119.02,0.008,393.37,60.0
+Bahrain,Middle East & Africa,3,18,2,314,754.14,1,205.74,0.007,251.38,25.0
+Saudi Arabia,Middle East & Africa,1,9,1,80,145.92,1,14.75,0.001,145.92,50.0
